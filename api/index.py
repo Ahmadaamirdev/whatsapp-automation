@@ -1325,6 +1325,12 @@ def send_broadcast(req: BroadcastSendRequest):
             "timestamp": datetime.utcnow().isoformat() + "Z",
             "status": msg_status
         }
+        bc_display_media = req.media_url or (f"/api/media/{req.media_id}" if req.media_id else None)
+        if bc_display_media:
+            bc_msg_entry["media_url"] = bc_display_media
+            bc_msg_entry["media_type"] = (req.media_type or "image").lower()
+        if req.media_id:
+            bc_msg_entry["media_id"] = req.media_id
         chat["messages"].append(bc_msg_entry)
         chat["last_activity"] = now_time
 
